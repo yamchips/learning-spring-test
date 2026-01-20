@@ -12,17 +12,21 @@ class StudentRepositoryTest {
     private StudentRepository underTest;
 
     @Test
-    void selectExistsEmail() {
-        // given
+    void emailExists() {
         Student student = new Student(
                 "harry",
                 "harry@gmail.com",
                 Gender.MALE
         );
         underTest.save(student);
-        // when
         Boolean exists = underTest.selectExistsEmail("harry@gmail.com");
-        // then
         assertThat(exists).isTrue();
+    }
+
+    @Test
+    void emailNotExists() {
+        String email = "harry@gmail.com";
+        boolean expected = underTest.selectExistsEmail(email);
+        assertThat(expected).isFalse();
     }
 }
