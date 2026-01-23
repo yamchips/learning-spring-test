@@ -67,7 +67,12 @@ class StudentServiceTest {
     }
 
     @Test
-    @Disabled
     void deleteStudent() {
+        long studentId = 1L;
+        given(studentRepository.existsById(studentId))
+                .willReturn(true);
+        studentService.deleteStudent(studentId);
+        verify(studentRepository).existsById(studentId);
+        verify(studentRepository).existsById(studentId);
     }
 }
