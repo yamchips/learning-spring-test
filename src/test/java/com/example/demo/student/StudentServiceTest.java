@@ -1,6 +1,7 @@
 package com.example.demo.student;
 
 import com.example.demo.student.exception.BadRequestException;
+import com.example.demo.student.exception.StudentNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -74,5 +75,16 @@ class StudentServiceTest {
         studentService.deleteStudent(studentId);
         verify(studentRepository).existsById(studentId);
         verify(studentRepository).existsById(studentId);
+    }
+
+    @Test
+    void deleteNonExistingStudent() {
+        long studentId = 1L;
+        given(studentRepository.existsById(studentId))
+                .willReturn(false);
+        assertThatThrownBy(() -> studentService.deleteStudent(studentId))
+                .isInstanceOf(StudentNotFoundException.class)
+                .hasMessageContaining("Student with id " + studentId + " does not exists");
+        verify(studentRepository, never()).deleteById(studentId);
     }
 }
